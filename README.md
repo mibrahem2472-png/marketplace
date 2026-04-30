@@ -1,73 +1,102 @@
-# React + TypeScript + Vite
+# 🛒 Marketplace App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern Marketplace web application built with **React + TypeScript** that allows users to browse, create, and interact with listings similar to platforms like OLX.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Features
 
-## React Compiler
+- 🔐 User Authentication (Register / Login / Logout)
+- 📝 Add & Manage Listings
+- 📂 Browse by Categories
+- 🔎 Search Functionality
+- ❤️ Favorites System
+- 💬 Built-in Chat (Frontend simulation)
+- 🌙 Dark Mode Support
+- 📱 Fully Responsive Design
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🧠 Tech Stack
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React
+- TypeScript
+- React Router
+- Context API
+- Tailwind CSS
+- LocalStorage (for persistence)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 📁 Project Structure
+src/
+├── assets/ # Images and static files
+├── components/
+│ ├── layout/ # Navbar, Footer
+│ ├── home/ # Home sections (Hero, Categories, etc.)
+│ └── ui/ # Reusable UI components
+│
+├── context/ # Global state (Auth, Products, Theme, Favorites)
+├── data/ # Static data (products, categories)
+├── pages/
+│ ├── static/ # About, Contact, etc.
+│ ├── Home.tsx
+│ ├── Listings.tsx
+│ ├── CategoryPage.tsx
+│ ├── ProductDetails.tsx
+│ ├── ContactSeller.tsx
+│ ├── AddListing.tsx
+│ ├── Favorites.tsx
+│ ├── Profile.tsx
+│ ├── Login.tsx
+│ └── Register.tsx
+│
+├── types/ # TypeScript types
+├── App.tsx # Main app + routing
+├── main.tsx # App entry point
+└── index.css # Global styles
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🔄 App Flow
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. User opens the app → Home page loads
+2. User can:
+   - Browse categories
+   - Search listings
+   - View product details
+3. To interact:
+   - User must register/login
+4. After login:
+   - Add listings
+   - Save favorites
+   - Chat with sellers
+   - Manage profile
+
+---
+
+## 💬 Chat System
+
+- Built as a **frontend simulation**
+- Messages are stored in state
+- Auto-reply from seller (demo only)
+
+> Ready to be replaced with real-time backend (Socket.io or Firebase)
+
+---
+
+## ⚠️ Notes
+
+- This project is a **Frontend MVP**
+- Uses **LocalStorage** instead of a real database
+- Chat is not real-time between users
+- Designed to be easily connected to a backend API
+
+---
+
+## 🧪 How to Run
+
+```bash
+npm install
+npm run dev
