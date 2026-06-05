@@ -6,46 +6,146 @@ type User = {
   password: string;
 };
 
+type RegisterResult = {
+  success: boolean;
+  message?: string;
+};
+
 type AuthContextType = {
   user: User | null;
+  users: User[];
   isLoggedIn: boolean;
-  register: (user: User) => void;
+  register: (user: User) => RegisterResult;
   login: (email: string, password: string) => boolean;
   logout: () => void;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(() => {
-    const savedUser = localStorage.getItem("user");
-    const loggedIn = localStorage.getItem("isLoggedIn") === "true";
-
-    return savedUser && loggedIn ? JSON.parse(savedUser) : null;
-  });
-
-  function register(newUser: User) {
-    localStorage.setItem("user", JSON.stringify(newUser));
+function getUsers(): User[] {
+  try {
+    return JSON.parse(localStorage.getItem("users") || "[]");
+  } catch {
+    localStorage.removeItem("users");
+    return [];
   }
+}
+function isValidEmail(email: string) {
+  const cleanEmail = email.trim().toLowerCase();
 
-  function login(email: string, password: string) {
-    const savedUser = localStorage.getItem("user");
-
-    if (!savedUser) return false;
-
-    const parsedUser: User = JSON.parse(savedUser);
-
-    if (parsedUser.email === email && parsedUser.password === password) {
-      localStorage.setItem("isLoggedIn", "true");
-      setUser(parsedUser);
-      return true;
-    }
-
+  // منع العربي
+  if (/[\u0600-\u06FF]/.test(cleanEmail)) {
     return false;
   }
 
+  // منع المسافات
+  if (/\s/.test(cleanEmail)) {
+    return false;
+  }
+
+  // التأكد من شكل الإيميل
+  const emailRegex =
+    /^[a-zA-Z0-9](?!.*\.\.)[a-zA-Z0-9._%+-]{1,63}@[a-zA-Z0-9-]+(\.[a-zA-Z]{2,})+$/;
+
+  if (!emailRegex.test(cleanEmail)) {
+    return false;
+  }
+
+  // السماح فقط بالدومينات الحقيقية
+  const allowedDomains = [
+    "gmail.com",
+    "yahoo.com",
+    "hotmail.com",
+    "outlook.com",
+    "icloud.com",
+  ];
+
+  const domain = cleanEmail.split("@")[1];
+
+  return allowedDomains.includes(domain);
+}
+function isValidPassword(password: string) {
+  return (
+    password.length >= 8 &&
+    password.length <= 30 &&
+    !/\s/.test(password) &&
+    /[A-Z]/.test(password) &&
+    /[a-z]/.test(password) &&
+    /[0-9]/.test(password) &&
+    /[!@#$%^&*(),.?":{}|<>_\-+=]/.test(password)
+  );
+}
+
+export function AuthProvider({ children }: { children: React.ReactNode }) {
+  const [users, setUsers] = useState<User[]>(() => getUsers());
+
+  const [user, setUser] = useState<User | null>(() => {
+    try {
+      return JSON.parse(localStorage.getItem("currentUser") || "null");
+    } catch {
+      localStorage.removeItem("currentUser");
+      return null;
+    }
+  });
+
+  function register(newUser: User): RegisterResult {
+    const cleanUser: User = {
+      name: newUser.name.trim(),
+      email: newUser.email.trim().toLowerCase(),
+      password: newUser.password,
+    };
+
+    if (cleanUser.name.length < 3) {
+      return { success: false, message: "الاسم يجب أن يكون 3 أحرف على الأقل" };
+    }
+
+    if (!isValidEmail(cleanUser.email)) {
+      return { success: false, message: "البريد الإلكتروني غير صحيح" };
+    }
+
+    if (!isValidPassword(cleanUser.password)) {
+      return { success: false, message: "كلمة المرور غير قوية" };
+    }
+
+    const allUsers = getUsers();
+
+    const emailExists = allUsers.some(
+      (user) => user.email.toLowerCase() === cleanUser.email,
+    );
+
+    if (emailExists) {
+      return { success: false, message: "هذا البريد مسجل بالفعل" };
+    }
+
+    const updatedUsers = [...allUsers, cleanUser];
+
+    localStorage.setItem("users", JSON.stringify(updatedUsers));
+    setUsers(updatedUsers);
+
+    return { success: true };
+  }
+
+  function login(email: string, password: string) {
+    const cleanEmail = email.trim().toLowerCase();
+
+    if (!isValidEmail(cleanEmail)) return false;
+    if (!isValidPassword(password)) return false;
+
+    const foundUser = getUsers().find(
+      (user) =>
+        user.email.toLowerCase() === cleanEmail && user.password === password,
+    );
+
+    if (!foundUser) return false;
+
+    localStorage.setItem("currentUser", JSON.stringify(foundUser));
+    setUser(foundUser);
+
+    return true;
+  }
+
   function logout() {
-    localStorage.setItem("isLoggedIn", "false");
+    localStorage.removeItem("currentUser");
     setUser(null);
   }
 
@@ -53,6 +153,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{
         user,
+        users,
         isLoggedIn: Boolean(user),
         register,
         login,

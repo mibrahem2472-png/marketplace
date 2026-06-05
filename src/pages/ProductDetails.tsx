@@ -30,7 +30,7 @@ export default function ProductDetails() {
         <img
           src={product.image}
           alt={product.title}
-          className="h-[520px] w-full object-cover"
+          className="h-130 w-full object-cover"
         />
       </div>
 

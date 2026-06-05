@@ -113,7 +113,7 @@ export default function ContactSeller() {
           </div>
         </aside>
 
-        <div className="page-card flex h-[620px] flex-col overflow-hidden">
+        <div className="page-card flex h-155 flex-col overflow-hidden">
           <div className="border-b border-slate-200 p-5">
             <h2 className="text-xl font-bold">الشات</h2>
             <p className="mt-1 text-sm text-slate-500">محادثة داخل الموقع</p>

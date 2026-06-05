@@ -64,7 +64,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-100 bg-white shadow-sm">
-      <div className="mx-auto flex h-20 max-w-[1470px] items-center justify-between gap-4 px-4 md:px-8">
+      <div className="mx-auto flex h-20  items-center justify-between gap-4 px-4 md:px-8">
         <Link to="/" className="flex items-center gap-2">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-blue-600 font-bold text-white">
             M

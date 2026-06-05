@@ -35,7 +35,7 @@ export default function App() {
               <main className="min-h-screen bg-slate-50 text-slate-900">
                 <Navbar />
 
-                <div className="mx-auto max-w-[1470px] px-4 py-6 md:px-8 md:py-8">
+                <div className="mx-auto max-w-367.5 px-4 py-6 md:px-8 md:py-8">
                   <Routes>
                     <Route path="/" element={<Home />} />
                     <Route path="/listings" element={<Listings />} />
